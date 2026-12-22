@@ -1,0 +1,2567 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio — Muhammad Tsalis Fawaz Dzaki</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+    <!-- GSAP Animation Library & Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "bg-black": "#060606",
+              "red-primary": "#c9181e",
+              "red-dark": "#5e0609",
+              "text-white": "#f5f5f5",
+              "text-muted": "#9a9a9a",
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              display: ['"Oswald"', "sans-serif"],
+              script: ['"Caveat"', "cursive"],
+            },
+            boxShadow: {
+              "neu-card":
+                "12px 12px 28px rgba(0, 0, 0, 0.82), -4px -4px 14px rgba(255, 255, 255, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+              "neu-card-hover":
+                "14px 14px 32px rgba(0, 0, 0, 0.9), -3px -3px 12px rgba(255, 255, 255, 0.04), 0 0 24px rgba(201, 24, 30, 0.18)",
+              "neu-pill":
+                "6px 6px 14px rgba(0, 0, 0, 0.75), -3px -3px 10px rgba(255, 255, 255, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+              "neu-inset":
+                "inset 2px 2px 5px rgba(0, 0, 0, 0.88), inset -1px -1px 4px rgba(255, 255, 255, 0.05)",
+              "neu-red-btn":
+                "6px 6px 16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.22)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style type="text/tailwindcss">
+      @layer utilities {
+        .bg-portfolio-gradient {
+          background: linear-gradient(180deg, #c9181e 15%, #5e0609 96%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        .frost-surface {
+          position: relative;
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.048),
+            rgba(255, 255, 255, 0.012)
+          );
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+        }
+        .frost-surface::before {
+          content: "";
+          pointer-events: none;
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: radial-gradient(
+            260px circle at var(--mx, 50%) var(--my, 0%),
+            rgba(201, 24, 30, 0.16),
+            transparent 70%
+          );
+          opacity: 0;
+          transition: opacity 0.28s ease;
+        }
+        .frost-surface:hover::before {
+          opacity: 1;
+        }
+        .marquee-viewport {
+          overflow-x: auto;
+          overflow-y: hidden;
+          cursor: grab;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+          touch-action: pan-x;
+        }
+        .marquee-viewport::-webkit-scrollbar {
+          display: none;
+        }
+        .marquee-viewport.is-dragging {
+          cursor: grabbing;
+          user-select: none;
+        }
+        .infinite-stage {
+          position: relative;
+          height: 430px;
+          overflow: hidden;
+          cursor: grab;
+          touch-action: pan-y;
+          user-select: none;
+          -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            #000 9%,
+            #000 91%,
+            transparent 100%
+          );
+          mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            #000 9%,
+            #000 91%,
+            transparent 100%
+          );
+        }
+        .infinite-stage.is-dragging {
+          cursor: grabbing;
+        }
+        .infinite-card {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 310px;
+          max-width: 82vw;
+          will-change: transform, opacity;
+        }
+        .perspective-1000 {
+          perspective: 1000px;
+        }
+        .preserve-3d {
+          transform-style: preserve-3d;
+        }
+        .backface-hidden {
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+          transform: rotateY(180deg);
+        }
+        .mobile-nav {
+          scrollbar-width: none;
+        }
+        .mobile-nav::-webkit-scrollbar {
+          display: none;
+        }
+        .hero-photo-image {
+          -webkit-mask-image: linear-gradient(
+            to bottom,
+            #000 0%,
+            #000 76%,
+            transparent 100%
+          );
+          mask-image: linear-gradient(
+            to bottom,
+            #000 0%,
+            #000 76%,
+            transparent 100%
+          );
+        }
+        @media (min-width: 1280px) {
+          .hero-photo-image {
+            -webkit-mask-image: none;
+            mask-image: none;
+          }
+        }
+
+        /* ===== SPOTLIGHT NAV & TAB ===== */
+        .spotlight-beam {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          pointer-events: none;
+          z-index: 0;
+          will-change: left, width;
+        }
+        .spotlight-beam::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 28px;
+          height: 3px;
+          border-radius: 999px;
+          background: #ff4d54;
+          box-shadow:
+            0 0 10px rgba(255, 77, 84, 0.95),
+            0 0 22px rgba(201, 24, 30, 0.85);
+        }
+        .spotlight-beam::after {
+          content: "";
+          position: absolute;
+          top: 2px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 140%;
+          height: 100%;
+          clip-path: polygon(34% 0%, 66% 0%, 100% 100%, 0% 100%);
+          background: linear-gradient(
+            180deg,
+            rgba(255, 77, 84, 0.42) 0%,
+            rgba(201, 24, 30, 0.22) 48%,
+            rgba(201, 24, 30, 0) 100%
+          );
+          filter: blur(1px);
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    id="top"
+    class="min-h-screen overflow-x-hidden flex flex-col pb-24 md:pb-0 bg-bg-black text-text-white font-sans antialiased"
+    style="
+      background-image: url(&quot;images/image.png&quot;);
+      background-position: center 35%;
+      background-size: cover;
+      background-attachment: fixed;
+    "
+  >
+    <!-- OPENING / SPLASH SCREEN -->
+    <div
+      id="portfolioOpening"
+      aria-label="Pembuka Portofolio"
+      class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#060606] px-6 text-center select-none transition-opacity duration-500"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,24,30,0.22)_0%,rgba(6,6,6,0)_70%)]"
+      ></div>
+      <div class="relative z-10 flex flex-col items-center max-w-[700px]">
+        <div
+          class="opening-icons flex items-center justify-center gap-3.5 mb-4 text-[#f5f5f5]"
+        >
+          <span
+            class="opening-icon inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.1] text-[#e5e5e5]"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span
+            class="opening-icon inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.1] text-[#e5e5e5]"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span
+            class="opening-icon inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.1] text-[#e5e5e5]"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"
+              ></path>
+              <path
+                d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"
+              ></path>
+            </svg>
+          </span>
+        </div>
+        <h2
+          class="opening-title font-sans font-bold text-[clamp(28px,5vw,52px)] leading-[1.15] tracking-[-0.02em] text-[#f5f5f5]"
+        >
+          <span class="opening-word inline-block">Welcome</span>
+          <span class="opening-word inline-block">to</span>
+          <span class="opening-word inline-block">my</span>
+          <span class="opening-word inline-block text-red-primary"
+            >Portfolio</span
+          >
+          <span class="opening-word inline-block">Website</span>
+        </h2>
+        <p
+          class="opening-sub mt-3 text-[12px] tracking-[0.14em] text-[#9a9a9a]"
+        >
+          Muhammad Tsalis Fawaz Dzaki
+        </p>
+      </div>
+    </div>
+
+    <!-- BILAH NAVIGASI ATAS (FIXED + BLUR TRANSPARAN UNTUK TABLET & DESKTOP) -->
+    <header
+      class="gsap-nav fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-5 md:px-9 py-3.5 md:py-3 border-b border-white/[0.12] bg-[#060606]/55 backdrop-blur-xl text-[10.5px] tracking-[0.14em] uppercase transition-colors duration-300"
+    >
+      <a href="#top" class="block shrink-0">
+        <span class="block text-red-primary font-bold">SANTRI &amp;</span>
+        <span class="text-text-muted font-medium">KREATOR DIGITAL</span>
+      </a>
+
+      <nav
+        id="navMenu"
+        aria-label="Navigasi Utama"
+        class="mobile-nav relative ml-auto hidden md:flex items-center gap-1.5 p-1 rounded-full bg-[#080809]/65 border border-white/[0.1] shadow-neu-inset backdrop-blur-md overflow-x-auto overscroll-x-contain"
+      >
+        <span
+          aria-hidden="true"
+          class="blob pointer-events-none absolute top-1/2 -translate-y-1/2 left-0 h-[calc(100%-8px)] rounded-full bg-gradient-to-r from-red-primary/35 via-red-primary/25 to-red-dark/30 border border-red-primary/50 shadow-[0_0_16px_rgba(201,24,30,0.28),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md z-0"
+        ></span>
+
+        <a
+          href="#top"
+          data-nav-item
+          class="nav-link relative z-10 px-4 py-1.5 rounded-full text-text-white font-semibold transition-colors duration-200 whitespace-nowrap"
+          >Beranda</a
+        >
+        <a
+          href="#about"
+          data-nav-item
+          class="nav-link relative z-10 px-4 py-1.5 rounded-full text-text-muted hover:text-text-white font-semibold transition-colors duration-200 whitespace-nowrap"
+          >Tentang</a
+        >
+        <a
+          href="#skills"
+          data-nav-item
+          class="nav-link relative z-10 px-4 py-1.5 rounded-full text-text-muted hover:text-text-white font-semibold transition-colors duration-200 whitespace-nowrap"
+          >Keahlian</a
+        >
+        <a
+          href="#portfolio"
+          data-nav-item
+          class="nav-link relative z-10 px-4 py-1.5 rounded-full text-text-muted hover:text-text-white font-semibold transition-colors duration-200 whitespace-nowrap"
+          >Portofolio</a
+        >
+        <a
+          href="#contact"
+          data-nav-item
+          class="nav-link relative z-10 px-4 py-1.5 rounded-full text-text-muted hover:text-text-white font-semibold transition-colors duration-200 whitespace-nowrap"
+          >Kontak</a
+        >
+      </nav>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/[0.06] overflow-hidden"
+      >
+        <div
+          id="scrollProgressBar"
+          class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-red-dark via-red-primary to-[#ff4d54] shadow-[0_0_10px_rgba(201,24,30,0.85)]"
+        ></div>
+      </div>
+    </header>
+
+    <main class="flex-1 pt-[62px] md:pt-[64px]">
+      <!-- 1. BAGIAN HERO -->
+      <section
+        id="heroSection"
+        class="relative flex-1 flex items-start xl:items-end justify-center px-5 md:px-9 pt-5 pb-6 xl:pt-0 xl:pb-0 xl:min-h-[calc(100vh-64px)] overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-[45%] w-[580px] h-[580px] bg-[radial-gradient(circle,rgba(201,24,30,0.3)_0%,rgba(6,6,6,0)_70%)] z-[1]"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-[10%] bg-gradient-to-b from-bg-black/0 via-bg-black/65 to-bg-black z-[6]"
+        ></div>
+
+        <!-- Tulisan PORTFOLIO: di mobile & tablet (termasuk iPad Pro 1032px) turun ke bawah foto agar tidak memotong foto -->
+        <div
+          aria-hidden="true"
+          class="gsap-hero-bg pointer-events-none select-none absolute top-[70%] sm:top-[68%] xl:top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 scale-y-100 xl:scale-y-[1.35] origin-center font-display font-bold text-[13vw] sm:text-[clamp(62px,10vw,108px)] xl:text-[clamp(140px,24vw,370px)] leading-[0.78] tracking-[-0.03em] uppercase whitespace-nowrap bg-portfolio-gradient opacity-35 xl:opacity-100 z-[2]"
+        >
+          PORTFOLIO
+        </div>
+
+        <div
+          class="relative z-[5] w-full max-w-[1360px] h-auto xl:h-full min-h-0 xl:min-h-[calc(100vh-64px)] grid grid-cols-1 xl:grid-cols-[1.05fr_1.25fr_0.9fr] items-start xl:items-end gap-0 text-left"
+        >
+          <div
+            class="gsap-hero-left order-1 w-full pt-7 pb-0 xl:pt-0 xl:pb-9 z-[7] flex flex-col items-center text-center xl:items-start xl:text-left"
+          >
+            <span
+              class="font-script font-medium text-[30px] text-text-white -mb-0.5 -rotate-3 inline-block"
+              >Halo, saya</span
+            >
+            <h1
+              class="font-display font-bold text-[34px] sm:text-[42px] xl:text-[clamp(36px,3.8vw,56px)] leading-[0.96] uppercase tracking-[-0.01em] text-text-white w-full xl:w-auto mb-3.5"
+            >
+              M. Tsalis Fawaz<br />Dzaki
+            </h1>
+            <p
+              class="text-red-primary text-[10px] sm:text-[11.5px] xl:text-[12.5px] font-bold tracking-[0.1em] uppercase leading-[1.45] max-w-full xl:max-w-none mb-3"
+            >
+              SANTRI • WEB DEVELOPER • LEARNER
+            </p>
+            <p
+              class="relative z-[8] mt-[330px] sm:mt-[390px] xl:mt-0 w-full max-w-[620px] xl:max-w-[300px] text-[#bdbdbd] text-[12.5px] leading-[1.65] mb-5 text-center xl:text-left"
+            >
+              Saya seorang santri yang menekuni web development dan UI/UX
+              design, sekaligus mempelajari ilmu diniyyah, Al-Qur&apos;an,
+              bahasa Arab, dan bahasa Inggris.
+            </p>
+            <div
+              class="flex flex-wrap items-center justify-center xl:justify-start gap-3 mb-5"
+            >
+              <a
+                href="#contact"
+                data-magnetic
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-red-primary text-text-white text-[11px] font-bold tracking-[0.12em] uppercase shadow-neu-red-btn transition-colors duration-300 hover:bg-[#e01b22] will-change-transform"
+                >Hubungi Saya</a
+              >
+              <a
+                href="#portfolio"
+                data-magnetic
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-full frost-surface border border-white/[0.14] text-text-white text-[11px] font-bold tracking-[0.12em] uppercase shadow-neu-pill transition-colors duration-300 hover:border-red-primary/70 hover:text-red-primary will-change-transform"
+                >Lihat Arsip</a
+              >
+            </div>
+          </div>
+
+          <div
+            class="order-2 absolute left-1/2 -translate-x-1/2 top-[150px] w-[76%] max-w-[300px] h-[310px] sm:top-[168px] sm:w-[72%] sm:max-w-[350px] sm:h-[350px] xl:relative xl:left-auto xl:top-auto xl:w-auto xl:max-w-none xl:h-full xl:translate-x-0 flex justify-center items-end overflow-visible"
+          >
+            <div
+              class="gsap-hero-photo relative w-full h-full max-w-[620px] flex justify-center items-end translate-y-0 scale-100 xl:translate-y-[10px] xl:scale-[1.24] origin-bottom z-[5]"
+            >
+              <img
+                src="images/mirror.png"
+                alt="Muhammad Tsalis Fawaz Dzaki"
+                class="hero-photo-image w-full h-full max-h-none object-contain object-bottom xl:h-auto xl:max-h-[92vh] xl:object-cover filter contrast-[0.92] brightness-[0.84] saturate-[0.9]"
+              />
+            </div>
+          </div>
+
+          <div
+            class="gsap-hero-right order-3 w-full xl:w-auto flex flex-col justify-between items-center xl:items-end h-auto xl:h-[76%] pb-0 xl:pb-9 gap-4 xl:gap-0 z-[7]"
+          >
+            <div class="hidden xl:flex items-center gap-3.5 mt-6 text-left">
+              <div
+                class="w-[38px] h-[38px] rounded-full border border-white/25 flex items-center justify-center text-text-white text-[15px] shrink-0"
+              >
+                ✦
+              </div>
+              <p class="text-[12px] leading-[1.5] text-[#d4d4d4] max-w-[145px]">
+                Still learning, always building
+              </p>
+            </div>
+            <div
+              class="w-full max-w-[620px] grid grid-cols-3 gap-2 xl:w-[225px] xl:flex xl:flex-col"
+            >
+              <div
+                class="gsap-hero-stat flex flex-col items-start gap-1 py-3 px-2 sm:px-3 rounded-xl border border-white/[0.12] bg-[#080809]/75 xl:flex-row xl:items-center xl:gap-4 xl:py-[15px] xl:px-0 xl:rounded-none xl:border-0 xl:border-b xl:border-white/[0.14] xl:bg-transparent"
+              >
+                <span
+                  class="font-display font-bold text-[22px] xl:text-[32px] text-red-primary min-w-0 xl:min-w-[52px] leading-none"
+                  >01</span
+                >
+                <span
+                  class="text-[8px] sm:text-[9px] xl:text-[10px] tracking-[0.08em] xl:tracking-[0.12em] uppercase text-text-muted leading-[1.4]"
+                  ><strong>TEKNOLOGI</strong><br />Web &amp; UI/UX</span
+                >
+              </div>
+              <div
+                class="gsap-hero-stat flex flex-col items-start gap-1 py-3 px-2 sm:px-3 rounded-xl border border-white/[0.12] bg-[#080809]/75 xl:flex-row xl:items-center xl:gap-4 xl:py-[15px] xl:px-0 xl:rounded-none xl:border-0 xl:border-b xl:border-white/[0.14] xl:bg-transparent"
+              >
+                <span
+                  class="font-display font-bold text-[22px] xl:text-[32px] text-red-primary min-w-0 xl:min-w-[52px] leading-none"
+                  >02</span
+                >
+                <span
+                  class="text-[8px] sm:text-[9px] xl:text-[10px] tracking-[0.08em] xl:tracking-[0.12em] uppercase text-text-muted leading-[1.4]"
+                  ><strong>DINIYYAH</strong><br />Al-Qur&apos;an &amp;
+                  Islam</span
+                >
+              </div>
+              <div
+                class="gsap-hero-stat flex flex-col items-start gap-1 py-3 px-2 sm:px-3 rounded-xl border border-white/[0.12] bg-[#080809]/75 xl:flex-row xl:items-center xl:gap-4 xl:py-[15px] xl:px-0 xl:rounded-none xl:border-0 xl:bg-transparent"
+              >
+                <span
+                  class="font-display font-bold text-[22px] xl:text-[32px] text-red-primary min-w-0 xl:min-w-[52px] leading-none"
+                  >03</span
+                >
+                <span
+                  class="text-[8px] sm:text-[9px] xl:text-[10px] tracking-[0.08em] xl:tracking-[0.12em] uppercase text-text-muted leading-[1.4]"
+                  ><strong>BAHASA</strong><br />Arab &amp; Inggris</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MARQUEE KEAHLIAN -->
+      <section
+        aria-label="Keahlian dan Perangkat"
+        class="relative w-full py-5 md:py-7 border-y border-white/[0.08] bg-gradient-to-b from-[#18181b]/60 to-[#0a0a0b]/80 backdrop-blur-md overflow-hidden z-[8]"
+      >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 w-11 md:w-24 bg-gradient-to-r from-bg-black to-transparent z-[3]"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-0 w-11 md:w-24 bg-gradient-to-l from-bg-black to-transparent z-[3]"
+        ></div>
+        <div id="marqueeViewport" class="marquee-viewport relative z-[2]">
+          <div id="marqueeTrack" class="flex w-max">
+            <div
+              id="marqueeSetOne"
+              class="flex items-center gap-5 md:gap-8 pr-5 md:pr-8"
+            >
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                    alt="Logo HTML5"
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>HTML5</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                    alt="Logo Tailwind CSS"
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>Tailwind CSS</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                    alt="Logo JavaScript"
+                    class="w-full h-full object-contain rounded-[4px]"
+                    loading="lazy"
+                  /> </span
+                ><span>JavaScript</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                    alt="Logo React"
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>React</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                    alt="Logo Python"
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>Python</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"
+                    alt="Logo Django"
+                    class="w-full h-full object-contain brightness-0 invert"
+                    loading="lazy"
+                  /> </span
+                ><span>Django</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
+                    alt="Logo Figma"
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>Figma &amp; Canva</span>
+              </div>
+            </div>
+
+            <div
+              aria-hidden="true"
+              class="flex items-center gap-5 md:gap-8 pr-5 md:pr-8"
+            >
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                    alt=""
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>HTML5</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                    alt=""
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>Tailwind CSS</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                    alt=""
+                    class="w-full h-full object-contain rounded-[4px]"
+                    loading="lazy"
+                  /> </span
+                ><span>JavaScript</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                    alt=""
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>React</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                    alt=""
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>Python</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"
+                    alt=""
+                    class="w-full h-full object-contain brightness-0 invert"
+                    loading="lazy"
+                  /> </span
+                ><span>Django</span>
+              </div>
+              <div
+                class="inline-flex items-center gap-3 py-2 pl-2 pr-4 rounded-full frost-surface border border-white/[0.09] shadow-neu-pill text-[#c8c8c8] text-[11px] font-semibold tracking-[0.09em] uppercase whitespace-nowrap"
+              >
+                <span
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#080809]/90 p-1"
+                >
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
+                    alt=""
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  /> </span
+                ><span>Figma &amp; Canva</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TENTANG SAYA & KEAHLIAN -->
+      <section
+        id="about"
+        class="relative py-16 md:py-[96px] px-5 md:px-9 border-t border-white/[0.14] bg-[radial-gradient(circle_at_78%_22%,rgba(201,24,30,0.14)_0%,rgba(6,6,6,0)_56%)]"
+      >
+        <div class="max-w-[1360px] mx-auto space-y-20 md:space-y-24">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-8 lg:gap-12 items-start"
+          >
+            <div
+              class="gsap-reveal frost-surface border border-white/[0.08] rounded-[22px] p-3.5 shadow-neu-card"
+            >
+              <div
+                class="relative overflow-hidden rounded-[16px] aspect-[4/4.6] bg-[#0c0c0e]"
+              >
+                <img
+                  src="images/tangga.jpg"
+                  alt="Muhammad Tsalis Fawaz Dzaki"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                />
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg-black/80 to-transparent"
+                ></div>
+              </div>
+            </div>
+
+            <div class="gsap-reveal pt-1 lg:pt-2">
+              <div class="flex items-center gap-3 mb-4">
+                <span
+                  class="text-[11px] font-bold tracking-[0.18em] uppercase text-red-primary"
+                  >01 // TENTANG SAYA</span
+                >
+                <div class="h-px w-[56px] bg-white/[0.14]"></div>
+              </div>
+              <h2
+                class="font-display font-bold text-[clamp(30px,3.6vw,48px)] leading-[1.05] uppercase tracking-[-0.01em] text-text-white mb-6"
+              >
+                Desainer Web &amp;
+                <span class="text-red-primary">Kreator UI/UX</span>
+              </h2>
+              <div class="space-y-4 text-[#bdbdbd] text-[14.5px] leading-[1.8]">
+                <p>
+                  Halo, saya
+                  <strong class="text-text-white font-semibold"
+                    >Muhammad Tsalis Fawaz Dzaki</strong
+                  >, seorang santri dan pembelajar yang memiliki ketertarikan
+                  pada dunia teknologi, ilmu keislaman, dan bahasa.
+                </p>
+                <p>
+                  Di bidang teknologi, saya berfokus mempelajari pengembangan
+                  web dan desain UI/UX, mulai dari HTML, CSS, JavaScript, hingga
+                  Python dan Django. Saya senang mengeksplorasi ide, merancang
+                  antarmuka, serta membangun aplikasi web yang tidak hanya
+                  menarik secara visual, tetapi juga fungsional dan nyaman
+                  digunakan.
+                </p>
+                <p>
+                  Di sisi lain, saya terus memperdalam ilmu diniyyah,
+                  Al-Qur&apos;an, bahasa Arab, dan bahasa Inggris sebagai bagian
+                  dari perjalanan keilmuan saya.
+                </p>
+                <p>
+                  Bagi saya, teknologi adalah sarana untuk berkarya, ilmu adalah
+                  bekal untuk bertumbuh, dan keterampilan adalah kesempatan
+                  untuk memberikan manfaat bagi sesama.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="skills"
+            class="grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-12 items-center pt-6 border-t border-white/[0.08]"
+          >
+            <div
+              class="gsap-reveal frost-surface border border-white/[0.08] rounded-[20px] p-6 md:p-8 shadow-neu-card"
+            >
+              <span
+                class="font-script text-[28px] text-red-primary inline-block -rotate-2 mb-1"
+                >Perangkat Berkarya</span
+              >
+              <h3
+                class="font-display font-bold text-[clamp(30px,3.4vw,44px)] leading-[1.03] uppercase text-text-white mb-4"
+              >
+                Keahlian <span class="text-red-primary">Utama</span>
+              </h3>
+              <p class="text-[#bdbdbd] text-[14px] leading-[1.75] mb-6">
+                Keahlian saya diwujudkan lewat perangkat dan bahasa yang paling
+                sering dipakai untuk merancang antarmuka, menyusun kode, dan
+                membuat desain visual.
+              </p>
+              <div class="flex flex-wrap gap-2.5">
+                <span
+                  class="text-[11px] font-medium tracking-[0.06em] uppercase text-[#e4e4e4] px-3.5 py-1.5 rounded-full bg-[#080809]/80 border border-white/[0.08] shadow-neu-inset"
+                  >Antarmuka Web</span
+                >
+                <span
+                  class="text-[11px] font-medium tracking-[0.06em] uppercase text-[#e4e4e4] px-3.5 py-1.5 rounded-full bg-[#080809]/80 border border-white/[0.08] shadow-neu-inset"
+                  >Desain Visual</span
+                >
+                <span
+                  class="text-[11px] font-medium tracking-[0.06em] uppercase text-[#e4e4e4] px-3.5 py-1.5 rounded-full bg-[#080809]/80 border border-white/[0.08] shadow-neu-inset"
+                  >Aplikasi Interaktif</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"
+            >
+              <!-- HTML5 -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                      alt="Logo HTML5"
+                      class="w-10 h-10 object-contain drop-shadow-[0_4px_10px_rgba(227,79,38,0.28)]"
+                      loading="lazy"
+                    />
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >HTML5</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >Struktur Web</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Markup semantik untuk menyusun kerangka halaman web.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CSS & Tailwind -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <div class="flex items-center justify-center gap-2">
+                      <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                        alt="Logo CSS3"
+                        class="w-9 h-9 object-contain"
+                        loading="lazy"
+                      />
+                      <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                        alt="Logo Tailwind CSS"
+                        class="w-9 h-9 object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >CSS &amp; TW</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >Gaya &amp; Tata Letak</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Tata letak responsif, frost glass, dan utilitas Tailwind.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- JavaScript -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                      alt="Logo JavaScript"
+                      class="w-10 h-10 object-contain rounded-[6px]"
+                      loading="lazy"
+                    />
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >JavaScript</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >Interaksi &amp; API</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Manipulasi DOM, animasi, dan integrasi API.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- React -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                      alt="Logo React"
+                      class="w-10 h-10 object-contain"
+                      loading="lazy"
+                    />
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >React</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >UI Komponen</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Antarmuka modular berbasis komponen dan state.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Figma -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
+                      alt="Logo Figma"
+                      class="w-10 h-10 object-contain"
+                      loading="lazy"
+                    />
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >Figma</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >UI/UX &amp; Prototipe</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Wireframe, sistem desain, dan prototipe interaktif.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Canva -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg"
+                      alt="Logo Canva"
+                      class="w-10 h-10 object-contain rounded-[8px]"
+                      loading="lazy"
+                    />
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >Canva</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >Poster &amp; Visual</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Carousel editorial, poster, dan slide presentasi.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Python -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                      alt="Logo Python"
+                      class="w-10 h-10 object-contain"
+                      loading="lazy"
+                    />
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >Python</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >Logika &amp; OOP</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Pemrograman terstruktur, OOP, dan otomasi skrip.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Django -->
+              <div
+                class="gsap-skill-card perspective-1000 group h-[176px] cursor-pointer select-none"
+                tabindex="0"
+              >
+                <div
+                  class="card-inner preserve-3d relative w-full h-full will-change-transform"
+                >
+                  <div
+                    class="backface-hidden absolute inset-0 frost-surface border border-white/[0.08] rounded-[20px] p-4 shadow-neu-card flex flex-col items-center justify-center gap-2.5 text-center group-hover:border-red-primary/65"
+                  >
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"
+                      alt="Logo Django"
+                      class="w-10 h-10 object-contain brightness-0 invert"
+                      loading="lazy"
+                    />
+                    <span
+                      class="font-display font-bold text-[15px] uppercase text-text-white"
+                      >Django</span
+                    >
+                    <span class="text-[10.5px] text-text-muted"
+                      >Web Backend</span
+                    >
+                  </div>
+                  <div
+                    class="backface-hidden rotate-y-180 absolute inset-0 rounded-[20px] p-3 border border-red-primary/50 bg-[#121216]/95 flex items-center text-left"
+                  >
+                    <p class="text-[11px] leading-[1.5] text-[#e2e2e2]">
+                      Backend Python, model database, dan CRUD.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PORTOFOLIO (SPOTLIGHT TABS + INFINITE CARD SLIDER) -->
+      <section
+        id="portfolio"
+        class="relative py-20 md:py-24 lg:py-28 px-5 md:px-9 lg:px-12 overflow-hidden border-t border-white/[0.14] bg-[radial-gradient(circle_at_22%_30%,rgba(201,24,30,0.14)_0%,rgba(6,6,6,0)_58%)]"
+      >
+        <div class="max-w-[1240px] mx-auto">
+          <div
+            class="gsap-reveal max-w-[680px] mx-auto text-center mb-10 md:mb-12"
+          >
+            <div class="inline-flex items-center gap-3 mb-3">
+              <div class="h-px w-8 bg-white/[0.16]"></div>
+              <span
+                class="text-[11px] font-bold tracking-[0.18em] uppercase text-red-primary"
+                >02 // ARSIP KARYA</span
+              >
+              <div class="h-px w-8 bg-white/[0.16]"></div>
+            </div>
+            <h2
+              class="font-display font-bold text-[clamp(30px,5vw,46px)] leading-tight uppercase tracking-[-0.02em] text-text-white mb-3"
+            >
+              Portofolio <span class="text-red-primary">Kategori</span>
+            </h2>
+            <p class="text-text-muted text-[14.5px] leading-[1.7]">
+              Geser atau tekan Sebelumnya / Berikutnya untuk memutar kartu
+              secara tak terbatas di setiap kategori.
+            </p>
+          </div>
+
+          <!-- Spotlight Tab Kapsul -->
+          <div class="flex justify-center mb-7">
+            <div
+              id="domainTabs"
+              role="tablist"
+              aria-label="Pembagian Portofolio"
+              class="relative inline-flex flex-wrap sm:flex-nowrap items-center justify-center p-1.5 rounded-full bg-[#09090c]/90 border border-white/[0.1] shadow-neu-card backdrop-blur-xl overflow-hidden"
+            >
+              <span
+                id="domainSpotlight"
+                aria-hidden="true"
+                class="spotlight-beam"
+              ></span>
+
+              <button
+                type="button"
+                role="tab"
+                data-domain="bahasa"
+                aria-selected="true"
+                class="domain-tab relative z-10 px-4 sm:px-6 py-2.5 rounded-full text-text-white text-[11px] font-bold tracking-[0.14em] uppercase cursor-pointer transition-colors"
+              >
+                English
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-domain="it"
+                aria-selected="false"
+                class="domain-tab relative z-10 px-4 sm:px-6 py-2.5 rounded-full text-text-muted hover:text-text-white text-[11px] font-bold tracking-[0.14em] uppercase cursor-pointer transition-colors"
+              >
+                IT
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-domain="tahfidz"
+                aria-selected="false"
+                class="domain-tab relative z-10 px-4 sm:px-6 py-2.5 rounded-full text-text-muted hover:text-text-white text-[11px] font-bold tracking-[0.14em] uppercase cursor-pointer transition-colors"
+              >
+                Tahfidz
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-domain="sertifikat"
+                aria-selected="false"
+                class="domain-tab relative z-10 px-4 sm:px-6 py-2.5 rounded-full text-text-muted hover:text-text-white text-[11px] font-bold tracking-[0.14em] uppercase cursor-pointer transition-colors"
+              >
+                Sertifikat
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage Infinite Card Slider -->
+          <div
+            id="infiniteStage"
+            class="infinite-stage rounded-[26px] border border-white/[0.08] bg-[#09090c]/75 shadow-neu-card"
+          >
+            <div id="infiniteTrack" class="relative w-full h-full"></div>
+          </div>
+
+          <!-- Kontrol Prev / Next -->
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              id="prevCardBtn"
+              class="px-5 py-2.5 rounded-full frost-surface border border-white/[0.14] shadow-neu-pill text-[11px] font-bold tracking-[0.14em] uppercase text-text-white hover:border-red-primary/70 hover:text-red-primary cursor-pointer transition-colors"
+            >
+              Sebelumnya
+            </button>
+            <span
+              id="domainCountLabel"
+              class="px-3 text-[11px] uppercase tracking-[0.14em] text-text-muted"
+              >01 / 06</span
+            >
+            <button
+              type="button"
+              id="nextCardBtn"
+              class="px-5 py-2.5 rounded-full bg-red-primary shadow-neu-red-btn text-[11px] font-bold tracking-[0.14em] uppercase text-text-white hover:bg-[#e01b22] cursor-pointer transition-colors"
+            >
+              Berikutnya
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODAL PEMUTAR VIDEO GOOGLE DRIVE -->
+      <div
+        id="videoModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="videoModalTitle"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-lg"
+      >
+        <div
+          id="videoModalPanel"
+          class="relative w-full max-w-[880px] rounded-[26px] border border-red-primary/45 bg-[#09090c]/98 shadow-[0_28px_72px_rgba(0,0,0,0.95),0_0_36px_rgba(201,24,30,0.28)] overflow-hidden"
+        >
+          <div
+            class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-white/[0.09]"
+          >
+            <div class="min-w-0">
+              <span
+                id="videoModalCategory"
+                class="text-[10.5px] font-bold tracking-[0.15em] uppercase text-red-primary block"
+                >VIDEO PROYEK</span
+              >
+              <h4
+                id="videoModalTitle"
+                class="font-display font-bold text-[20px] sm:text-[24px] uppercase text-text-white truncate"
+              >
+                Judul Video
+              </h4>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a
+                id="videoExternalLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full frost-surface border border-white/[0.12] text-[10.5px] font-semibold tracking-[0.1em] uppercase text-text-muted hover:text-text-white"
+                ><span>Buka di Drive</span></a
+              >
+              <button
+                type="button"
+                id="closeVideoModal"
+                aria-label="Tutup pemutar video"
+                class="w-10 h-10 rounded-full frost-surface border border-white/[0.14] flex items-center justify-center text-text-muted hover:text-text-white cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+          <div class="relative w-full aspect-video bg-black">
+            <iframe
+              id="videoDriveFrame"
+              src=""
+              title="Pemutar Video Google Drive"
+              class="w-full h-full border-0"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div
+            class="px-5 sm:px-7 py-4 bg-white/[0.02] border-t border-white/[0.08]"
+          >
+            <p
+              id="videoModalDesc"
+              class="text-[13px] text-[#cccccc] leading-[1.6]"
+            ></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. MEDIA SOSIAL (DIKEMBALIKAN LENGKAP) -->
+      <section
+        id="contact"
+        class="relative py-20 md:py-24 lg:py-28 px-5 md:px-9 lg:px-12 overflow-hidden border-t border-white/[0.14] bg-[radial-gradient(circle_at_78%_30%,rgba(201,24,30,0.14)_0%,rgba(6,6,6,0)_58%)]"
+      >
+        <div
+          class="gsap-reveal max-w-[600px] mx-auto text-center mb-12 md:mb-16"
+        >
+          <div class="inline-flex items-center gap-3 mb-3">
+            <div class="h-px w-8 bg-white/[0.16]"></div>
+            <span
+              class="text-[11px] font-bold tracking-[0.18em] uppercase text-red-primary"
+              >03 // JEJARING DIGITAL</span
+            >
+            <div class="h-px w-8 bg-white/[0.16]"></div>
+          </div>
+          <h2
+            class="font-display font-bold text-[clamp(30px,5vw,46px)] leading-tight uppercase tracking-[-0.02em] text-text-white mb-3"
+          >
+            Media <span class="text-red-primary">Sosial</span>
+          </h2>
+          <p class="text-text-muted text-[14.5px] leading-[1.7]">
+            Terhubung dan ikuti aktivitas, karya web serta desain, maupun
+            catatan perjalanan belajar saya.
+          </p>
+        </div>
+
+        <div
+          class="max-w-[960px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          <a
+            href="https://www.instagram.com/tsafa_dza/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gsap-reveal group frost-surface border border-white/[0.09] rounded-[20px] p-5 shadow-neu-card flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-red-primary/70 transition-all"
+          >
+            <div class="flex items-center gap-3.5">
+              <span
+                class="w-10 h-10 rounded-xl bg-[#080809]/90 border border-white/[0.08] flex items-center justify-center text-red-primary shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+              </span>
+              <div>
+                <span
+                  class="block font-display font-bold text-[16px] uppercase text-text-white"
+                  >Instagram</span
+                ><span class="block text-[12.5px] text-text-muted"
+                  >@tsafa_dza</span
+                >
+              </div>
+            </div>
+            <span class="text-text-muted group-hover:text-red-primary">↗</span>
+          </a>
+
+          <a
+            href="https://instagram.com/temandijalannya"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gsap-reveal group frost-surface border border-white/[0.09] rounded-[20px] p-5 shadow-neu-card flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-red-primary/70 transition-all"
+          >
+            <div class="flex items-center gap-3.5">
+              <span
+                class="w-10 h-10 rounded-xl bg-[#080809]/90 border border-white/[0.08] flex items-center justify-center text-red-primary shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+              </span>
+              <div>
+                <span
+                  class="block font-display font-bold text-[16px] uppercase text-text-white"
+                  >Instagram Kreasi</span
+                ><span class="block text-[12.5px] text-text-muted"
+                  >@temandijalannya</span
+                >
+              </div>
+            </div>
+            <span class="text-text-muted group-hover:text-red-primary">↗</span>
+          </a>
+
+          <a
+            href="https://github.com/fawazdzaki09"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gsap-reveal group frost-surface border border-white/[0.09] rounded-[20px] p-5 shadow-neu-card flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-red-primary/70 transition-all"
+          >
+            <div class="flex items-center gap-3.5">
+              <span
+                class="w-10 h-10 rounded-xl bg-[#080809]/90 border border-white/[0.08] flex items-center justify-center text-text-white shrink-0"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+                  />
+                </svg>
+              </span>
+              <div>
+                <span
+                  class="block font-display font-bold text-[16px] uppercase text-text-white"
+                  >GitHub</span
+                ><span class="block text-[12.5px] text-text-muted"
+                  >Repositori Kode &amp; Proyek</span
+                >
+              </div>
+            </div>
+            <span class="text-text-muted group-hover:text-red-primary">↗</span>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gsap-reveal group frost-surface border border-white/[0.09] rounded-[20px] p-5 shadow-neu-card flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-red-primary/70 transition-all"
+          >
+            <div class="flex items-center gap-3.5">
+              <span
+                class="w-10 h-10 rounded-xl bg-[#080809]/90 border border-white/[0.08] flex items-center justify-center text-text-white shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"
+                  />
+                </svg>
+              </span>
+              <div>
+                <span
+                  class="block font-display font-bold text-[16px] uppercase text-text-white"
+                  >TikTok</span
+                ><span class="block text-[12.5px] text-text-muted"
+                  >Konten &amp; Video Singkat</span
+                >
+              </div>
+            </div>
+            <span class="text-text-muted group-hover:text-red-primary">↗</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/@Fawaz_Dzaki"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gsap-reveal group frost-surface border border-white/[0.09] rounded-[20px] p-5 shadow-neu-card flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-red-primary/70 transition-all"
+          >
+            <div class="flex items-center gap-3.5">
+              <span
+                class="w-10 h-10 rounded-xl bg-[#080809]/90 border border-white/[0.08] flex items-center justify-center text-red-primary shrink-0"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"
+                  />
+                </svg>
+              </span>
+              <div>
+                <span
+                  class="block font-display font-bold text-[16px] uppercase text-text-white"
+                  >YouTube</span
+                ><span class="block text-[12.5px] text-text-muted"
+                  >Video &amp; Dokumentasi</span
+                >
+              </div>
+            </div>
+            <span class="text-text-muted group-hover:text-red-primary">↗</span>
+          </a>
+
+          <a
+            href="mailto:dzakibadas@gmail.com"
+            class="gsap-reveal group frost-surface border border-white/[0.09] rounded-[20px] p-5 shadow-neu-card flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-red-primary/70 transition-all"
+          >
+            <div class="flex items-center gap-3.5">
+              <span
+                class="w-10 h-10 rounded-xl bg-[#080809]/90 border border-white/[0.08] flex items-center justify-center text-text-white shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <div>
+                <span
+                  class="block font-display font-bold text-[16px] uppercase text-text-white"
+                  >Email</span
+                ><span class="block text-[12.5px] text-text-muted"
+                  >Surat Elektronik</span
+                >
+              </div>
+            </div>
+            <span class="text-text-muted group-hover:text-red-primary">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Back To Top -->
+    <a
+      id="backToTopBtn"
+      href="#top"
+      aria-label="Kembali ke atas"
+      data-magnetic
+      class="fixed right-5 bottom-28 md:bottom-7 z-30 w-11 h-11 rounded-full bg-red-primary text-text-white shadow-neu-red-btn flex items-center justify-center text-[15px] font-bold opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-[#e01b22] will-change-transform"
+      >↑</a
+    >
+
+    <!-- KAKI -->
+    <footer
+      class="bg-bg-black text-text-muted text-center py-6 md:py-8 border-t border-white/[0.1]"
+    >
+      <div class="max-w-[1200px] mx-auto px-5 md:px-9">
+        <p class="text-[13px] md:text-[14px] leading-[1.6] mb-3">
+          &copy; 2026 Muhammad Tsalis Fawaz Dzaki.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Navigasi Bawah Mobile (Spotlight Floating Pill) -->
+    <nav
+      id="mobileBottomNav"
+      aria-label="Navigasi bawah"
+      class="fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-30 md:hidden max-w-[440px] mx-auto rounded-full border border-white/[0.12] bg-[#09090c]/92 backdrop-blur-xl shadow-[0_14px_34px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] overflow-hidden"
+    >
+      <span
+        id="mobileSpotlight"
+        aria-hidden="true"
+        class="spotlight-beam"
+      ></span>
+
+      <div class="relative z-10 grid grid-cols-5">
+        <a
+          href="#top"
+          data-mobile-nav
+          class="flex min-h-[64px] flex-col items-center justify-center gap-1 text-text-white transition-colors"
+        >
+          <svg
+            class="w-[18px] h-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+          </svg>
+          <span class="text-[9.5px] font-semibold tracking-[0.04em]"
+            >Beranda</span
+          >
+        </a>
+
+        <a
+          href="#about"
+          data-mobile-nav
+          class="flex min-h-[64px] flex-col items-center justify-center gap-1 text-text-muted transition-colors"
+        >
+          <svg
+            class="w-[18px] h-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c1.5-3.8 5-5.5 8-5.5s6.5 1.7 8 5.5"></path>
+          </svg>
+          <span class="text-[9.5px] font-semibold tracking-[0.04em]"
+            >Tentang</span
+          >
+        </a>
+
+        <a
+          href="#skills"
+          data-mobile-nav
+          class="flex min-h-[64px] flex-col items-center justify-center gap-1 text-text-muted transition-colors"
+        >
+          <svg
+            class="w-[18px] h-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+            ></polygon>
+          </svg>
+          <span class="text-[9.5px] font-semibold tracking-[0.04em]"
+            >Keahlian</span
+          >
+        </a>
+
+        <a
+          href="#portfolio"
+          data-mobile-nav
+          class="flex min-h-[64px] flex-col items-center justify-center gap-1 text-text-muted transition-colors"
+        >
+          <svg
+            class="w-[18px] h-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M8 4v16"></path>
+            <path d="M12 10h5"></path>
+            <path d="M12 14h5"></path>
+          </svg>
+          <span class="text-[9.5px] font-semibold tracking-[0.04em]"
+            >Karya</span
+          >
+        </a>
+
+        <a
+          href="#contact"
+          data-mobile-nav
+          class="flex min-h-[64px] flex-col items-center justify-center gap-1 text-text-muted transition-colors"
+        >
+          <svg
+            class="w-[18px] h-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span class="text-[9.5px] font-semibold tracking-[0.04em]"
+            >Kontak</span
+          >
+        </a>
+      </div>
+    </nav>
+
+    <!-- Infinite Card Slider + Spotlight Tab -->
+    <script>
+      (() => {
+        const domainData = {
+          bahasa: [
+            {
+              tag: "BAHASA INGGRIS",
+              title: "Describing Hometown",
+              desc: "Video yang menceritakan kampung halaman dan suasana tempat tinggal dalam bahasa Inggris.",
+              driveUrl:
+                "https://drive.google.com/file/d/19ci4a6FZT-wUJovo5thcWT2KE1zGNALs/view?usp=sharing",
+            },
+            {
+              tag: "BAHASA INGGRIS",
+              title: "Senior High School Podcast",
+              desc: "Podcast berbahasa Inggris yang membahas pengalaman menarik masa SMP.",
+              driveUrl:
+                "https://drive.google.com/file/d/1MX1B6n5K46jv7CYCCRe4vcgsNgS_tDq4/view?usp=drive_link",
+            },
+            {
+              tag: "BAHASA INGGRIS",
+              title: "Introduction",
+              desc: "Video perkenalan diri dalam Bahasa Inggris.",
+              driveUrl:
+                "https://drive.google.com/file/d/1IKT-BNIGAD-ZA-li4-pTSxhIjbj_2y04/view?usp=drive_link",
+            },
+            {
+              tag: "BAHASA INGGRIS",
+              title: "Family Storytelling Video",
+              desc: "Video cerita keluarga dengan pelafalan dan narasi bahasa Inggris.",
+              driveUrl:
+                "https://drive.google.com/file/d/1JjbdYeHoZ5o_HZCWOYvcDY4wNhAYEPn4/view?usp=drive_link",
+            },
+            {
+              tag: "BAHASA INGGRIS",
+              title: "Daily Activities In Boarding School",
+              desc: "Dokumentasi rutinitas santri di pesantren dalam bahasa Inggris.",
+              driveUrl:
+                "https://drive.google.com/file/d/1MX1B6n5K46jv7CYCCRe4vcgsNgS_tDq4/view?usp=drive_link",
+            },
+            {
+              tag: "BAHASA INGGRIS",
+              title: "School Environment",
+              desc: "Proyek deskripsi lingkungan sekolah dalam bahasa Inggris.",
+              driveUrl:
+                "https://drive.google.com/file/d/1N2HqOE05Z_EV9cy7vJNZQ7rIOUtPfJKp/view?usp=drive_link",
+            },
+          ],
+          it: [
+            {
+              tag: "WEB APP",
+              title: "My Consistent",
+              desc: "Web habit tracker dengan manajemen kebiasaan, streak, dan pelacakan progres.",
+              url: "https://myconsistent.netlify.app/",
+            },
+            {
+              tag: "JAVASCRIPT API",
+              title: "Recipe Finder",
+              desc: "Aplikasi pencarian resep makanan berbasis API dengan penyimpanan pencarian lokal.",
+              url: "https://fawazdzaki09.github.io/SKL-2-JavaScript/",
+            },
+            {
+              tag: "SLICING WEB",
+              title: "Website Slicing",
+              desc: "Proyek slicing",
+              url: "https://vermillion-tapioca-71ff04.netlify.app/slicing/",
+            },
+          ],
+          tahfidz: [
+            {
+              tag: "AL-QUR'AN",
+              title: "Setoran & Tasmi' Juz 30",
+              desc: "Dokumentasi tasmi' hafalan juz 30.",
+              driveUrl: "https://youtu.be/HT345ypRmGI?si=EdGE8EG_OktgEBYK",
+            },
+            {
+              tag: "Al-QUR'AN",
+              title: "Ujian Hafalan Juz 29",
+              desc: "Dokumentasi tasmi' juz 29.",
+              driveUrl:
+                "https://drive.google.com/file/d/146gm14NqwK8iZmhmdvwv9jGLneLIyily/view",
+            },
+          ],
+          sertifikat: [
+            {
+              tag: "TEKNOLOGI",
+              title: "Hour of Code",
+              desc: "Certificate of Completion — latihan dasar pemrograman.",
+              href: "images/HOUR%20OF%20CODE.jpg",
+              image: "images/HOUR%20OF%20CODE.jpg",
+            },
+            {
+              tag: "WEB DEV",
+              title: "Dasar Web Development",
+              desc: "Mahir.dev Academy — fondasi pengembangan web modern.",
+              href: "images/MAHIR%20DEV.png",
+              image: "images/MAHIR%20DEV.png",
+            },
+            {
+              tag: "KOMPETISI",
+              title: "Juara 2 Cerdas Cermat",
+              desc: "As Surkati Islamic Competition · 2024",
+              href: "images/JUARA%202%20CCI.jpeg",
+              image: "images/JUARA%202%20CCI.jpeg",
+            },
+            {
+              tag: "KOMPETISI",
+              title: "Peserta Lomba CCI",
+              desc: "As Surkati Islamic Competition · 2024",
+              href: "images/PESERTA%20LOMBA%20CCI.jpeg",
+              image: "images/PESERTA%20LOMBA%20CCI.jpeg",
+            },
+            {
+              tag: "KOMPETISI",
+              title: "Peserta OBA 9 ",
+              desc: "OBA 9 (Olimpiade Bahasa Arab 9 Kabupaten) · 2025",
+              href: "images/pesertaoba.png",
+              image: "images/pesertaoba.png",
+            },
+            {
+              tag: "KOMPETISI",
+              title: "Juara Harapan 1 OBA 9 KAB ",
+              desc: "OBA 9 (Olimpiade Bahasa Arab 9 Kabupaten) · 2025",
+              href: "images/harapan1.png",
+              image: "images/harapan1.png",
+            },
+            {
+              tag: "TAHFIDZ",
+              title: "Hafalan Juz 25–30",
+              desc: "Sertifikat capaian hafalan Al-Qur'an.",
+              href: "images/JUZ%2025-30.jpeg",
+              image: "images/JUZ%2025-30.jpeg",
+            },
+            {
+              tag: "TAHFIDZ",
+              title: "Ujian Hafalan Juz 28–30",
+              desc: "Sertifikat ujian hafalan Al-Qur'an.",
+              href: "images/UJIAN%20JUZ%2028-30.jpeg",
+              image: "images/UJIAN%20JUZ%2028-30.jpeg",
+            },
+          ],
+        };
+
+        const toDriveEmbedUrl = (url) => {
+          if (!url) return "";
+          const match = url.match(/\/file\/d\/([^/]+)/);
+          return match?.[1]
+            ? `https://drive.google.com/file/d/${match[1]}/preview`
+            : url;
+        };
+
+        const stage = document.getElementById("infiniteStage");
+        const track = document.getElementById("infiniteTrack");
+        const countLabel = document.getElementById("domainCountLabel");
+        const prevBtn = document.getElementById("prevCardBtn");
+        const nextBtn = document.getElementById("nextCardBtn");
+        const domainTabsWrap = document.getElementById("domainTabs");
+        const domainSpotlight = document.getElementById("domainSpotlight");
+        const tabs = Array.from(document.querySelectorAll(".domain-tab"));
+        const videoModal = document.getElementById("videoModal");
+        const videoModalPanel = document.getElementById("videoModalPanel");
+        const videoModalCategory =
+          document.getElementById("videoModalCategory");
+        const videoModalTitle = document.getElementById("videoModalTitle");
+        const videoModalDesc = document.getElementById("videoModalDesc");
+        const videoExternalLink = document.getElementById("videoExternalLink");
+        const videoDriveFrame = document.getElementById("videoDriveFrame");
+        const closeVideoModalBtn = document.getElementById("closeVideoModal");
+
+        let currentDomain = "bahasa";
+        let cards = [];
+        let progress = 0;
+        let targetProgress = 0;
+        let rafId = null;
+
+        const moveDomainSpotlight = (target, instant = false) => {
+          if (!domainTabsWrap || !domainSpotlight || !target) return;
+          const wrapRect = domainTabsWrap.getBoundingClientRect();
+          const rect = target.getBoundingClientRect();
+          const left = rect.left - wrapRect.left;
+          const width = rect.width;
+
+          if (instant || typeof gsap === "undefined") {
+            domainSpotlight.style.left = `${left}px`;
+            domainSpotlight.style.width = `${width}px`;
+          } else {
+            gsap.to(domainSpotlight, {
+              left,
+              width,
+              duration: 0.35,
+              ease: "power2.out",
+            });
+          }
+        };
+
+        const openVideoModal = (item, domainLabel) => {
+          const embedUrl = toDriveEmbedUrl(item.driveUrl);
+          if (!embedUrl) return;
+          videoModalCategory.textContent = `${domainLabel.toUpperCase()} • ${item.tag}`;
+          videoModalTitle.textContent = item.title;
+          videoModalDesc.textContent = item.desc;
+          videoExternalLink.href = item.driveUrl;
+          videoDriveFrame.src = embedUrl;
+          videoModal.classList.remove("hidden");
+          videoModal.classList.add("flex");
+          document.body.classList.add("overflow-hidden");
+          if (typeof gsap !== "undefined") {
+            gsap.fromTo(
+              videoModalPanel,
+              { y: 20, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.3, ease: "power3.out" },
+            );
+          }
+        };
+
+        const closeVideoModal = () => {
+          videoDriveFrame.src = "";
+          videoModal.classList.add("hidden");
+          videoModal.classList.remove("flex");
+          document.body.classList.remove("overflow-hidden");
+        };
+
+        const layoutCards = () => {
+          const total = cards.length;
+          if (!total) return;
+          const wrapOffset = gsap.utils.wrap(-total / 2, total / 2);
+          const spacing = window.innerWidth < 640 ? 255 : 335;
+
+          cards.forEach((card, i) => {
+            const rawDiff = i - progress;
+            const offset = wrapOffset(rawDiff);
+            const abs = Math.abs(offset);
+            const isCenter = abs < 0.45;
+            const scale = Math.max(0.68, 1.06 - abs * 0.18);
+            const opacity = Math.max(0.18, 1 - abs * 0.36);
+            const zIndex = Math.round(50 - abs * 12);
+
+            gsap.set(card, {
+              xPercent: -50,
+              yPercent: -50,
+              x: offset * spacing,
+              scale,
+              opacity,
+              zIndex,
+              borderColor: isCenter
+                ? "rgba(201, 24, 30, 0.85)"
+                : "rgba(255, 255, 255, 0.09)",
+              boxShadow: isCenter
+                ? "0 20px 44px rgba(0,0,0,0.9), 0 0 28px rgba(201,24,30,0.32)"
+                : "12px 12px 28px rgba(0,0,0,0.82)",
+            });
+          });
+
+          const activeIdx = ((Math.round(progress) % total) + total) % total;
+          countLabel.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        };
+
+        const tick = () => {
+          progress += (targetProgress - progress) * 0.14;
+          layoutCards();
+          rafId = requestAnimationFrame(tick);
+        };
+
+        const renderDomain = (domain) => {
+          currentDomain = domain;
+          const items = domainData[domain] || [];
+          track.innerHTML = "";
+          progress = 0;
+          targetProgress = 0;
+
+          cards = items.map((item, idx) => {
+            const card = document.createElement("article");
+            card.className =
+              "infinite-card frost-surface border rounded-[22px] overflow-hidden flex flex-col justify-between min-h-[345px]";
+
+            const mediaHtml = item.image
+              ? `<div class="h-40 bg-[#0b0b0e] border-b border-white/[0.08] flex items-center justify-center p-3"><img src="${item.image}" alt="${item.title}" class="max-h-full max-w-full object-contain" loading="lazy" /></div>`
+              : `<div class="h-32 bg-gradient-to-br from-[#19191f] via-[#0b0b0e] to-[#26090c] border-b border-white/[0.08] p-4 flex flex-col justify-between">
+                   <div class="flex items-center justify-between">
+                     <span class="px-3 py-1 rounded-full bg-[#080809]/90 border border-white/[0.08] text-[10px] font-bold tracking-[0.12em] uppercase text-red-primary">${item.tag}</span>
+                     <span class="font-display text-lg font-bold text-white/35">${String(idx + 1).padStart(2, "0")}</span>
+                   </div>
+                   <div class="h-1.5 w-14 rounded-full bg-red-primary/70"></div>
+                 </div>`;
+
+            const webUrl = domain === "it" ? item.url || item.driveUrl : "";
+            const actionHtml = item.href
+              ? `<a href="${item.href}" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center w-full py-2.5 rounded-full frost-surface border border-white/[0.14] text-[11px] font-bold tracking-[0.12em] uppercase text-text-white hover:border-red-primary/70 hover:text-red-primary transition-colors">Lihat Sertifikat</a>`
+              : domain === "it"
+                ? webUrl
+                  ? `<a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2.5 rounded-full bg-red-primary text-text-white text-[11px] font-bold tracking-[0.12em] uppercase shadow-neu-red-btn hover:bg-[#e01b22] transition-colors">Kunjungi Web</a>`
+                  : `<span class="inline-flex items-center justify-center w-full py-2.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-semibold tracking-[0.1em] uppercase text-text-muted">Lihat Detail</span>`
+                : item.driveUrl
+                  ? `<button type="button" data-play class="inline-flex items-center justify-center w-full py-2.5 rounded-full bg-red-primary text-text-white text-[11px] font-bold tracking-[0.12em] uppercase shadow-neu-red-btn hover:bg-[#e01b22] cursor-pointer transition-colors">Putar Video</button>`
+                  : `<span class="inline-flex items-center justify-center w-full py-2.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-semibold tracking-[0.1em] uppercase text-text-muted">Dokumentasi Arsip</span>`;
+
+            card.innerHTML = `
+              <div>
+                ${mediaHtml}
+                <div class="p-5">
+                  <h3 class="font-display font-bold text-[19px] uppercase text-text-white mb-2">${item.title}</h3>
+                  <p class="text-[12.5px] text-[#bdbdbd] leading-[1.6]">${item.desc}</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5">${actionHtml}</div>
+            `;
+
+            if (domain !== "it" && item.driveUrl) {
+              card
+                .querySelector("[data-play]")
+                ?.addEventListener("click", () =>
+                  openVideoModal(item, currentDomain),
+                );
+            }
+            card.addEventListener("click", (e) => {
+              if (e.target.closest("a, button")) return;
+              const total = cards.length;
+              const wrapOffset = gsap.utils.wrap(-total / 2, total / 2);
+              targetProgress += wrapOffset(idx - targetProgress);
+            });
+
+            track.appendChild(card);
+            return card;
+          });
+
+          layoutCards();
+          if (!rafId) tick();
+        };
+
+        let dragging = false,
+          startX = 0,
+          startTarget = 0;
+        stage?.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("a, button")) return;
+          dragging = true;
+          startX = e.clientX;
+          startTarget = targetProgress;
+          stage.classList.add("is-dragging");
+        });
+        stage?.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const deltaCards = -(e.clientX - startX) / 220;
+          targetProgress = startTarget + deltaCards;
+        });
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          stage.classList.remove("is-dragging");
+          targetProgress = Math.round(targetProgress);
+        };
+        stage?.addEventListener("pointerup", endDrag);
+        stage?.addEventListener("pointercancel", endDrag);
+        stage?.addEventListener("mouseleave", endDrag);
+
+        prevBtn?.addEventListener("click", () => {
+          targetProgress -= 1;
+        });
+        nextBtn?.addEventListener("click", () => {
+          targetProgress += 1;
+        });
+
+        const syncDomainSpotlight = (instant = false) => {
+          const active =
+            tabs.find((t) => t.getAttribute("aria-selected") === "true") ||
+            tabs[0];
+          moveDomainSpotlight(active, instant);
+        };
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const domain = tab.dataset.domain;
+            tabs.forEach((t) => {
+              const active = t === tab;
+              t.setAttribute("aria-selected", String(active));
+              t.className = active
+                ? "domain-tab relative z-10 px-4 sm:px-6 py-2.5 rounded-full text-text-white text-[11px] font-bold tracking-[0.14em] uppercase cursor-pointer transition-colors"
+                : "domain-tab relative z-10 px-4 sm:px-6 py-2.5 rounded-full text-text-muted hover:text-text-white text-[11px] font-bold tracking-[0.14em] uppercase cursor-pointer transition-colors";
+            });
+            moveDomainSpotlight(tab);
+            renderDomain(domain);
+          });
+        });
+
+        closeVideoModalBtn?.addEventListener("click", closeVideoModal);
+        videoModal?.addEventListener("click", (e) => {
+          if (e.target === videoModal) closeVideoModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !videoModal.classList.contains("hidden"))
+            closeVideoModal();
+          if (e.key === "ArrowLeft") targetProgress -= 1;
+          if (e.key === "ArrowRight") targetProgress += 1;
+        });
+        window.addEventListener(
+          "resize",
+          () => {
+            layoutCards();
+            syncDomainSpotlight(true);
+          },
+          { passive: true },
+        );
+
+        renderDomain("bahasa");
+        document.fonts?.ready?.then(() => syncDomainSpotlight(true)) ||
+          syncDomainSpotlight(true);
+      })();
+    </script>
+
+    <!-- Script Marquee -->
+    <script>
+      (() => {
+        const viewport = document.getElementById("marqueeViewport");
+        const track = document.getElementById("marqueeTrack");
+        const setOne = document.getElementById("marqueeSetOne");
+        if (!viewport || !track || !setOne) return;
+        let dragging = false,
+          startX = 0,
+          startLeft = 0,
+          paused = false,
+          resumeTimer;
+        let exactScroll = viewport.scrollLeft || 0;
+        const getLoopWidth = () =>
+          track.scrollWidth / 2 || setOne.getBoundingClientRect().width;
+        const pauseBriefly = () => {
+          paused = true;
+          clearTimeout(resumeTimer);
+          resumeTimer = setTimeout(() => {
+            if (!dragging) {
+              exactScroll = viewport.scrollLeft;
+              paused = false;
+            }
+          }, 1800);
+        };
+        viewport.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          paused = true;
+          viewport.classList.add("is-dragging");
+          startX = e.clientX;
+          startLeft = viewport.scrollLeft;
+        });
+        viewport.addEventListener("pointermove", (e) => {
+          if (dragging) {
+            viewport.scrollLeft = startLeft - (e.clientX - startX);
+            exactScroll = viewport.scrollLeft;
+          }
+        });
+        const stopDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          viewport.classList.remove("is-dragging");
+          exactScroll = viewport.scrollLeft;
+          pauseBriefly();
+        };
+        viewport.addEventListener("pointerup", stopDrag);
+        viewport.addEventListener("pointercancel", stopDrag);
+        viewport.addEventListener("mouseenter", () => {
+          paused = true;
+        });
+        viewport.addEventListener("mouseleave", () => {
+          if (!dragging) {
+            exactScroll = viewport.scrollLeft;
+            paused = false;
+          }
+        });
+        let prev = performance.now();
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const step = (now) => {
+          const dt = Math.min(now - prev, 32);
+          prev = now;
+          const loopW = getLoopWidth();
+          if (!paused && !dragging && !reduced && loopW > 0) {
+            exactScroll += dt * 0.035;
+            if (exactScroll >= loopW) exactScroll -= loopW;
+            viewport.scrollLeft = exactScroll;
+          }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      })();
+    </script>
+
+    <!-- Script Lenis, Smooth Anchor Scroll, Scroll UI, Spotlight, Magnetic & GSAP -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const opening = document.getElementById("portfolioOpening");
+        const progressBar = document.getElementById("scrollProgressBar");
+        const backToTop = document.getElementById("backToTopBtn");
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        let lenis = null;
+        if (!reduced && typeof Lenis !== "undefined") {
+          lenis = new Lenis({
+            duration: 1.25,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+          });
+        }
+
+        // Efek smooth scroll saat memilih menu di navbar / anchor
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", (e) => {
+            const href = anchor.getAttribute("href");
+            if (!href || href === "#") return;
+
+            const targetEl =
+              href === "#top" ? document.body : document.querySelector(href);
+            if (!targetEl) return;
+
+            e.preventDefault();
+            if (lenis) {
+              lenis.scrollTo(href === "#top" ? 0 : targetEl, {
+                offset: href === "#top" ? 0 : -64,
+                duration: 1.25,
+              });
+            } else {
+              const topPos =
+                href === "#top"
+                  ? 0
+                  : targetEl.getBoundingClientRect().top + window.scrollY - 64;
+              window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+            }
+          });
+        });
+
+        const updateScrollUI = (scrollY = window.scrollY) => {
+          const doc = document.documentElement;
+          const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+          if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
+          if (backToTop) {
+            const visible = scrollY > 420;
+            backToTop.classList.toggle("opacity-0", !visible);
+            backToTop.classList.toggle("pointer-events-none", !visible);
+            backToTop.classList.toggle("translate-y-3", !visible);
+          }
+        };
+
+        if (
+          lenis &&
+          typeof gsap !== "undefined" &&
+          typeof ScrollTrigger !== "undefined"
+        ) {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on("scroll", (e) => {
+            ScrollTrigger.update();
+            updateScrollUI(e.scroll);
+          });
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          window.addEventListener("scroll", () => updateScrollUI(), {
+            passive: true,
+          });
+        }
+        updateScrollUI();
+
+        document.addEventListener(
+          "pointermove",
+          (e) => {
+            const surface = e.target.closest?.(".frost-surface");
+            if (!surface) return;
+            const rect = surface.getBoundingClientRect();
+            surface.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+            surface.style.setProperty("--my", `${e.clientY - rect.top}px`);
+          },
+          { passive: true },
+        );
+
+        if (!reduced && typeof gsap !== "undefined") {
+          document.querySelectorAll("[data-magnetic]").forEach((el) => {
+            el.addEventListener("pointermove", (e) => {
+              const r = el.getBoundingClientRect();
+              gsap.to(el, {
+                x: (e.clientX - (r.left + r.width / 2)) * 0.22,
+                y: (e.clientY - (r.top + r.height / 2)) * 0.22,
+                duration: 0.25,
+                ease: "power2.out",
+              });
+            });
+            el.addEventListener("pointerleave", () => {
+              gsap.to(el, {
+                x: 0,
+                y: 0,
+                duration: 0.4,
+                ease: "elastic.out(1, 0.5)",
+              });
+            });
+          });
+        }
+
+        if (typeof gsap === "undefined") {
+          opening?.remove();
+          return;
+        }
+        if (typeof ScrollTrigger !== "undefined")
+          gsap.registerPlugin(ScrollTrigger);
+        if (typeof ScrambleTextPlugin !== "undefined")
+          gsap.registerPlugin(ScrambleTextPlugin);
+
+        const navContainer = document.getElementById("navMenu");
+        const blobEl = navContainer?.querySelector(".blob");
+        const navItems = navContainer
+          ? Array.from(navContainer.querySelectorAll("[data-nav-item]"))
+          : [];
+        let activeItem = navItems[0];
+
+        const mobileNav = document.getElementById("mobileBottomNav");
+        const mobileSpotlight = document.getElementById("mobileSpotlight");
+        const mobileLinks = mobileNav
+          ? Array.from(mobileNav.querySelectorAll("[data-mobile-nav]"))
+          : [];
+        let activeMobileLink = mobileLinks[0];
+
+        const moveMobileSpotlight = (target, instant = false) => {
+          if (!mobileNav || !mobileSpotlight || !target) return;
+          const navRect = mobileNav.getBoundingClientRect();
+          const rect = target.getBoundingClientRect();
+          const left = rect.left - navRect.left;
+          const width = rect.width;
+
+          mobileLinks.forEach((link) => {
+            link.classList.toggle("text-text-white", link === target);
+            link.classList.toggle("text-text-muted", link !== target);
+          });
+
+          if (instant || reduced) {
+            gsap.set(mobileSpotlight, { left, width });
+          } else {
+            gsap.to(mobileSpotlight, {
+              left,
+              width,
+              duration: 0.32,
+              ease: "power2.out",
+            });
+          }
+        };
+
+        const moveBlob = (target, instant = false) => {
+          if (!navContainer || !blobEl || !target) return;
+          const navRect = navContainer.getBoundingClientRect();
+          const rect = target.getBoundingClientRect();
+          const left = rect.left - navRect.left - 8;
+          const width = rect.width + 16;
+          navItems.forEach((item) => {
+            item.classList.toggle("text-text-white", item === target);
+            item.classList.toggle("text-text-muted", item !== target);
+          });
+          if (instant || reduced)
+            gsap.set(blobEl, { left, width, autoAlpha: 1 });
+          else
+            gsap.to(blobEl, {
+              left,
+              width,
+              autoAlpha: 1,
+              duration: 0.35,
+              ease: "power2.out",
+            });
+        };
+
+        if (navContainer && blobEl && navItems.length) {
+          const sync = () => moveBlob(activeItem, true);
+          document.fonts?.ready?.then(sync) || sync();
+          navItems.forEach((item) => {
+            item.addEventListener("mouseenter", () => moveBlob(item));
+            item.addEventListener("click", () => {
+              activeItem = item;
+              moveBlob(item);
+            });
+          });
+          navContainer.addEventListener("mouseleave", () =>
+            moveBlob(activeItem),
+          );
+          window.addEventListener("resize", sync, { passive: true });
+        }
+
+        if (mobileNav && mobileSpotlight && mobileLinks.length) {
+          const syncMobile = () => moveMobileSpotlight(activeMobileLink, true);
+          document.fonts?.ready?.then(syncMobile) || syncMobile();
+          window.addEventListener("resize", syncMobile, { passive: true });
+          mobileLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+              activeMobileLink = link;
+              moveMobileSpotlight(link);
+            });
+          });
+        }
+
+        if (typeof ScrollTrigger !== "undefined") {
+          ["#top", "#about", "#skills", "#portfolio", "#contact"].forEach(
+            (id) => {
+              const sec = document.querySelector(id);
+              const link = navItems.find((a) => a.getAttribute("href") === id);
+              const mLink = mobileLinks.find(
+                (a) => a.getAttribute("href") === id,
+              );
+              if (!sec) return;
+              ScrollTrigger.create({
+                trigger: sec,
+                start: "top 42%",
+                end: "bottom 42%",
+                onEnter: () => {
+                  if (link) {
+                    activeItem = link;
+                    moveBlob(link);
+                  }
+                  if (mLink) {
+                    activeMobileLink = mLink;
+                    moveMobileSpotlight(mLink);
+                  }
+                },
+                onEnterBack: () => {
+                  if (link) {
+                    activeItem = link;
+                    moveBlob(link);
+                  }
+                  if (mLink) {
+                    activeMobileLink = mLink;
+                    moveMobileSpotlight(mLink);
+                  }
+                },
+              });
+            },
+          );
+        }
+
+        document.querySelectorAll(".gsap-skill-card").forEach((card) => {
+          const inner = card.querySelector(".card-inner");
+          if (!inner) return;
+          let flipped = false;
+          const setFlip = (val) => {
+            flipped = val;
+            gsap.to(inner, {
+              rotationY: val ? 180 : 0,
+              duration: 0.55,
+              ease: "power2.inOut",
+              overwrite: "auto",
+            });
+          };
+          card.addEventListener("mouseenter", () => setFlip(true));
+          card.addEventListener("mouseleave", () => setFlip(false));
+          card.addEventListener("click", () => setFlip(!flipped));
+        });
+
+        if (!reduced && typeof ScrollTrigger !== "undefined") {
+          gsap.utils.toArray(".gsap-reveal").forEach((el) => {
+            gsap.fromTo(
+              el,
+              { y: 24, autoAlpha: 0.25 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.65,
+                ease: "power2.out",
+                scrollTrigger: { trigger: el, start: "top 92%", once: true },
+              },
+            );
+          });
+          gsap.to(".gsap-hero-bg", {
+            yPercent: 18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#heroSection",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+          gsap.to(".gsap-hero-photo", {
+            yPercent: -6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#heroSection",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
+
+        if (reduced) {
+          opening?.remove();
+          return;
+        }
+
+        const startHero = () => {
+          gsap.fromTo(
+            ".gsap-nav",
+            { y: -16, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.55 },
+          );
+          gsap.fromTo(
+            ".gsap-hero-bg",
+            { autoAlpha: 0, scale: 0.95 },
+            { autoAlpha: 1, scale: 1, duration: 0.85 },
+            "-=0.2",
+          );
+          if (typeof ScrambleTextPlugin !== "undefined") {
+            gsap
+              .timeline({ delay: 0.35 })
+              .to(".gsap-hero-bg", {
+                scrambleText: {
+                  text: "§¶•†‡ÆØÅ",
+                  chars: "§¶•†‡ÆØÅ",
+                  speed: 0.5,
+                },
+                duration: 0.8,
+              })
+              .to(".gsap-hero-bg", {
+                scrambleText: {
+                  text: "PORTFOLIO",
+                  chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                  speed: 0.3,
+                },
+                duration: 0.8,
+                delay: 0.6,
+              });
+          }
+        };
+
+        if (opening) {
+          document.body.classList.add("overflow-hidden");
+          const icons = opening.querySelectorAll(".opening-icon");
+          const words = opening.querySelectorAll(".opening-word");
+          const sub = opening.querySelector(".opening-sub");
+          gsap.set([words, sub], { autoAlpha: 0, y: 14 });
+          gsap.set(icons, { autoAlpha: 0, scale: 0.85, y: 8 });
+          gsap
+            .timeline({
+              onComplete: () =>
+                gsap.delayedCall(0.4, () =>
+                  gsap.to(opening, {
+                    autoAlpha: 0,
+                    yPercent: -8,
+                    duration: 0.55,
+                    ease: "power3.inOut",
+                    onComplete: () => {
+                      opening.remove();
+                      document.body.classList.remove("overflow-hidden");
+                      startHero();
+                    },
+                  }),
+                ),
+            })
+            .to(icons, {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.4,
+              stagger: 0.08,
+            })
+            .to(
+              words,
+              { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.07 },
+              "-=0.2",
+            )
+            .to(sub, { autoAlpha: 1, y: 0, duration: 0.35 }, "-=0.2");
+        } else {
+          startHero();
+        }
+      });
+    </script>
+  </body>
+</html>
